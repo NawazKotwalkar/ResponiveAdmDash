@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <aside>
+    <h2>Admin</h2>
+    <nav><a href="#overview">Overview</a><a href="#orders">Orders</a></nav>
+  </aside>
+  <main>
+    <h1 id="overview">Overview</h1>
+    <section class="cards">
+      <article><p>Revenue</p><strong id="revenue">--</strong></article>
+      <article><p>Orders</p><strong id="count">--</strong></article>
+      <article><p>Average order</p><strong id="average">--</strong></article>
+    </section>
+    <section class="panel">
+      <h2>Order value by status</h2>
+      <div id="chart"></div>
+    </section>
+    <section class="panel">
+      <h2 id="orders">Recent orders</h2>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search customer" aria-label="Search customer">
+        <select id="status-filter" aria-label="Filter by status">
+          <option value="all">All statuses</option>
+          <option>Paid</option>
+          <option>Pending</option>
+          <option>Cancelled</option>
+        </select>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Customer</th><th>Status</th><th>Amount</th></tr></thead>
+          <tbody id="order-rows"></tbody>
+        </table>
+      </div>
+      <div class="filters">
+        <button type="button" id="prev" disabled>Previous</button>
+        <span id="page-info"></span>
+        <button type="button" id="next" disabled>Next</button>
+        </div>
+    </section>
+  </main>
+</body>
+</html>
